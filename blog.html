@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Data Lengkap SIG - Kota Semarang</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="Sistem Informasi Geografis" name="keywords" />
+    <meta content="Pemetaan Fasilitas Umum dan Kepadatan Penduduk Kota Semarang" name="description" />
+
+    <link href="img/favicon.ico" rel="icon" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <link href="css/style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style1.css" />
+
+    <style>
+      .table-data-sig th, .table-data-sig td {
+        vertical-align: middle;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+      .table-data-sig th:nth-child(2), /* Nama */
+      .table-data-sig td:nth-child(2),
+      .table-data-sig td:nth-child(4) { /* Alamat */
+        text-align: left; 
+      }
+      .filter-btn {
+        min-width: 100px;
+        border-radius: 50px;
+        margin-bottom: 5px;
+      }
+      .filter-btn.active {
+        background-color: #06A3DA;
+        color: white;
+        border-color: #06A3DA;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="container-fluid position-relative p-0">
+      <nav class="navbar navbar-expand-lg navbar-dark px-5 py-3 py-lg-0">
+        <a href="index.html" class="navbar-brand p-0">
+          <h1 class="m-0"><i class="fa fa-map-marked-alt me-2"></i>SIG Semarang</h1>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+          <span class="fa fa-bars"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <div class="navbar-nav ms-auto py-0">
+            <a href="index.html" class="nav-item nav-link">Beranda</a>
+            <a href="latar-belakang.html" class="nav-item nav-link">Latar Belakang</a>
+            <a href="peta.html" class="nav-item nav-link">Peta</a>
+            <a href="data.html" class="nav-item nav-link active">Data</a>
+            <a href="kesimpulan.html" class="nav-item nav-link">Kesimpulan</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="container-fluid bg-primary py-5 bg-header" style="margin-bottom: 90px;">
+        <div class="row py-5">
+            <div class="col-12 pt-lg-5 mt-lg-5 text-center">
+                <h1 class="display-4 text-white animated zoomIn">Data Geospasial & Statistik</h1>
+                <a href="index.html" class="h5 text-white">Beranda</a>
+                <i class="far fa-circle text-white px-2"></i>
+                <a href="data.html" class="h5 text-white">Data</a>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="section-title text-center position-relative pb-3 mb-5 mx-auto" style="max-width: 600px;">
+                <h5 class="fw-bold text-primary text-uppercase">Statistik Penduduk</h5>
+                <h1 class="mb-0">Data Kepadatan Penduduk Kota Semarang</h1>
+                <p class="mt-3">Sumber: Badan Pusat Statistik Kota Semarang</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="table-responsive shadow rounded">
+                        <table class="table table-bordered table-striped table-data-sig">
+                            <thead class="bg-dark text-white">
+                                <tr>
+                                    <th>Kecamatan</th>
+                                    <th>Persentase Penduduk (%)</th>
+                                    <th>Kepadatan Penduduk (jiwa/km²)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Mijen</td><td>5,31</td><td>1.591,35</td></tr>
+                                <tr><td>Gunungpati</td><td>5,94</td><td>1.729,00</td></tr>
+                                <tr><td>Banyumanik</td><td>8,46</td><td>4.822,53</td></tr>
+                                <tr><td>Gajah Mungkur</td><td>3,32</td><td>6.030,73</td></tr>
+                                <tr><td>Semarang Selatan</td><td>3,67</td><td>10.456,73</td></tr>
+                                <tr><td>Candisari</td><td>4,46</td><td>11.820,08</td></tr>
+                                <tr><td>Tembalang</td><td>11,73</td><td>5.038,38</td></tr>
+                                <tr><td>Pedurungan</td><td>11,60</td><td>9.309,77</td></tr>
+                                <tr><td>Genuk</td><td>7,82</td><td>5.099,22</td></tr>
+                                <tr><td>Gayamsari</td><td>4,15</td><td>11.319,94</td></tr>
+                                <tr><td>Semarang Timur</td><td>3,92</td><td>12.261,64</td></tr>
+                                <tr><td>Semarang Utara</td><td>6,96</td><td>10.347,60</td></tr>
+                                <tr><td>Semarang Tengah</td><td>3,26</td><td>10.672,11</td></tr>
+                                <tr><td>Semarang Barat</td><td>8,81</td><td>6.888,81</td></tr>
+                                <tr><td>Tugu</td><td>1,99</td><td>1.201,59</td></tr>
+                                <tr><td>Ngaliyan</td><td>8,59</td><td>3.384,58</td></tr>
+                            </tbody>
+                            <tfoot class="bg-primary text-white fw-bold">
+                                <tr>
+                                    <td>Kota Semarang</td>
+                                    <td>100,00</td>
+                                    <td>4.534,07</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid py-5 wow fadeInUp bg-light" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="section-title text-center position-relative pb-3 mb-5 mx-auto" style="max-width: 600px;">
+                <h5 class="fw-bold text-primary text-uppercase">Data Atribut Spasial</h5>
+                <h1 class="mb-0">Daftar Fasilitas Umum</h1>
+                <p class="mt-3">Pilih kategori di bawah untuk memfilter data. Koordinat tidak ditampilkan.</p>
+            </div>
+
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-12">
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="all">Semua</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn" data-filter="Puskesmas">Puskesmas</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn" data-filter="Rumah Sakit">Rumah Sakit</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn" data-filter="Pasar">Pasar</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn" data-filter="SPBU">SPBU</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn" data-filter="Universitas">Universitas</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn" data-filter="Gereja">Gereja</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn" data-filter="Terminal">Terminal</button>
+                        <button type="button" class="btn btn-outline-primary filter-btn" data-filter="Taman">Taman</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="table-responsive shadow rounded">
+                        <table id="fasum-table" class="table table-bordered table-striped table-data-sig">
+                            <thead class="bg-primary text-white">
+                                <tr>
+                                    <th width="5%">No.</th>
+                                    <th width="30%">Nama Fasilitas</th>
+                                    <th width="15%">Kategori</th>
+                                    <th width="35%">Alamat</th>
+                                    <th width="15%">Kecamatan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fasum-data-body">
+                                </tbody>
+                        </table>
+                        <div id="no-data-msg" class="text-center py-4" style="display: none;">
+                            <p class="text-muted">Belum ada data untuk kategori ini.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid bg-dark text-light mt-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row gx-5">
+                <div class="col-lg-4 col-md-6 footer-about">
+                    <div class="d-flex flex-column align-items-center justify-content-center text-center h-100 bg-primary p-4">
+                        <a href="index.html" class="navbar-brand">
+                            <h1 class="m-0 text-white"><i class="fa fa-map-marked-alt me-2"></i>SIG Semarang</h1>
+                        </a>
+                        <p class="mt-3 mb-4">Sistem Informasi Geografis Fasilitas Umum & Kepadatan Penduduk Kota Semarang.</p>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-6">
+                    <div class="row gx-5">
+                        <div class="col-lg-4 col-md-12 pt-5 mb-5">
+                            <div class="section-title section-title-sm position-relative pb-3 mb-4">
+                                <h3 class="text-light mb-0">Kontak</h3>
+                            </div>
+                            <div class="d-flex mb-2"><i class="bi bi-geo-alt text-primary me-2"></i><p class="mb-0">Kota Semarang, Jawa Tengah</p></div>
+                            <div class="d-flex mb-2"><i class="bi bi-envelope-open text-primary me-2"></i><p class="mb-0">sigsemarang@example.com</p></div>
+                        </div>
+                        <div class="col-lg-4 col-md-12 pt-0 pt-lg-5 mb-5">
+                            <div class="section-title section-title-sm position-relative pb-3 mb-4">
+                                <h3 class="text-light mb-0">Navigasi</h3>
+                            </div>
+                            <div class="link-animated d-flex flex-column justify-content-start">
+                                <a class="text-light mb-2" href="index.html"><i class="bi bi-arrow-right text-primary me-2"></i>Beranda</a>
+                                <a class="text-light mb-2" href="peta.html"><i class="bi bi-arrow-right text-primary me-2"></i>Peta</a>
+                                <a class="text-light mb-2" href="data.html"><i class="bi bi-arrow-right text-primary me-2"></i>Data</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid text-white" style="background: #061429">
+        <div class="container text-center">
+            <div class="row justify-content-end">
+                <div class="col-lg-8 col-md-6">
+                    <div class="d-flex align-items-center justify-content-center" style="height: 75px">
+                        <p class="mb-0">© 2025 SIG Semarang. All Rights Reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        // DATA LENGKAP SEMUA KATEGORI
+        var fasumData = [
+            // PUSKESMAS
+            { No: 1, Nama: "Puskesmas Bandarharjo", Kategori: "Puskesmas", Alamat: "Jl. Layur, Dadapsari", Kecamatan: "Semarang Utara" },
+            { No: 2, Nama: "Puskesmas Banget Ayu", Kategori: "Puskesmas", Alamat: "Jl. Raya Bangetayu", Kecamatan: "Genuk" },
+            { No: 3, Nama: "Puskesmas Bugangan", Kategori: "Puskesmas", Alamat: "Jl. Cilosari No. 1", Kecamatan: "Semarang Timur" },
+            { No: 4, Nama: "Puskesmas Bulu Lor", Kategori: "Puskesmas", Alamat: "Jl. Bonowati Selatan II", Kecamatan: "Semarang Utara" },
+            { No: 5, Nama: "Puskesmas Candilama", Kategori: "Puskesmas", Alamat: "Jl. Dr. Wahidin 22", Kecamatan: "Candisari" },
+            { No: 6, Nama: "Puskesmas Gajahmungkur", Kategori: "Puskesmas", Alamat: "Jl. Cempakasari 2", Kecamatan: "Gajah Mungkur" },
+            { No: 7, Nama: "Puskesmas Gayamsari", Kategori: "Puskesmas", Alamat: "Jl. Slamet Riyadi 4A, Kel. Gayamsari", Kecamatan: "Gayamsari" },
+            { No: 8, Nama: "Puskesmas Genuk", Kategori: "Puskesmas", Alamat: "Jl. Genuksari Raya", Kecamatan: "Genuk" },
+            { No: 9, Nama: "Puskesmas Gunungpati", Kategori: "Puskesmas", Alamat: "Jl. Mr. Wuryanto No. 38", Kecamatan: "Gunung Pati" },
+            { No: 10, Nama: "Puskesmas Halmahera", Kategori: "Puskesmas", Alamat: "Jl. Halmahera Raya No. 38", Kecamatan: "Semarang Timur" },
+            { No: 11, Nama: "Puskesmas Kagok", Kategori: "Puskesmas", Alamat: "Jl. Telomoyo 3", Kecamatan: "Candisari" },
+            { No: 12, Nama: "Puskesmas Karang Doro", Kategori: "Puskesmas", Alamat: "Jl. Raden Patah No. 178", Kecamatan: "Semarang Timur" },
+            { No: 13, Nama: "Puskesmas Karang Malang", Kategori: "Puskesmas", Alamat: "Jl. RM. Soebagiono", Kecamatan: "Mijen" },
+            { No: 14, Nama: "Puskesmas Karangayu", Kategori: "Puskesmas", Alamat: "Jl. Kencowungu III/28", Kecamatan: "Semarang Barat" },
+            { No: 15, Nama: "Puskesmas Kedung Mundu", Kategori: "Puskesmas", Alamat: "Jl. Sambiroto 1", Kecamatan: "Tembalang" },
+            { No: 16, Nama: "Puskesmas Krobokan", Kategori: "Puskesmas", Alamat: "Jl. Ari Buana I/XIII", Kecamatan: "Semarang Barat" },
+            { No: 17, Nama: "Puskesmas Lamper Tengah", Kategori: "Puskesmas", Alamat: "Jl. Lamper Tengah Gg. XV", Kecamatan: "Semarang Selatan" },
+            { No: 18, Nama: "Puskesmas Lebdosari", Kategori: "Puskesmas", Alamat: "Jl. Taman Lebodsari RT. 07 RW. 06", Kecamatan: "Semarang Barat" },
+            { No: 19, Nama: "Puskesmas Mangkang", Kategori: "Puskesmas", Alamat: "Jl. Raya Semarang - Kendal Km. 13", Kecamatan: "Tugu" },
+            { No: 20, Nama: "Puskesmas Manyaran", Kategori: "Puskesmas", Alamat: "Jl. Abdul Rahman Saleh", Kecamatan: "Semarang Barat" },
+            { No: 21, Nama: "Puskesmas Mijen", Kategori: "Puskesmas", Alamat: "Ds. Mijen", Kecamatan: "Mijen" },
+            { No: 22, Nama: "Puskesmas Miroto", Kategori: "Puskesmas", Alamat: "Jl. Taman Seteran Barat No. 3", Kecamatan: "Semarang Tengah" },
+            { No: 23, Nama: "Puskesmas Ngaliyan", Kategori: "Puskesmas", Alamat: "Jl. Prof. Hamka No. 40", Kecamatan: "Ngaliyan" },
+            { No: 24, Nama: "Puskesmas Ngemplak Simongan", Kategori: "Puskesmas", Alamat: "Jl. Srinindito No. 48/II", Kecamatan: "Semarang Barat" },
+            { No: 25, Nama: "Puskesmas Ngesrep", Kategori: "Puskesmas", Alamat: "Jl. Teuku Umar 271, Ds. Ngesrep", Kecamatan: "Banyumanik" },
+            { No: 26, Nama: "Puskesmas Padang Sari", Kategori: "Puskesmas", Alamat: "Jl. Meranti Raya No. 389", Kecamatan: "Banyumanik" },
+            { No: 27, Nama: "Puskesmas Pandanaran", Kategori: "Puskesmas", Alamat: "Jl. Pandanaran No. 79", Kecamatan: "Semarang Selatan" },
+            { No: 28, Nama: "Puskesmas Pegandan", Kategori: "Puskesmas", Alamat: "Jl. Kendeng Barat III/2", Kecamatan: "Gajah Mungkur" },
+            { No: 29, Nama: "Puskesmas Poncol", Kategori: "Puskesmas", Alamat: "Jl. Imam Bonjol No. 114", Kecamatan: "Semarang Tengah" },
+            { No: 30, Nama: "Puskesmas Pudakpayung", Kategori: "Puskesmas", Alamat: "Jl. Payungmas Raya", Kecamatan: "Banyumanik" },
+            { No: 31, Nama: "Puskesmas Purwoyoso", Kategori: "Puskesmas", Alamat: "Jl. Siliwangi No. 527", Kecamatan: "Ngaliyan" },
+            { No: 32, Nama: "Puskesmas Rowosari", Kategori: "Puskesmas", Alamat: "Jl. Prof. Soeharso", Kecamatan: "Tembalang" },
+            { No: 33, Nama: "Puskesmas Sekaran", Kategori: "Puskesmas", Alamat: "Jl. Raya Sekaran", Kecamatan: "Gunung Pati" },
+            { No: 34, Nama: "Puskesmas Srondol", Kategori: "Puskesmas", Alamat: "Jl. Setiabudi No. 209", Kecamatan: "Banyumanik" },
+            { No: 35, Nama: "Puskesmas Tambakaji", Kategori: "Puskesmas", Alamat: "Jl. Raya Ngaliyan", Kecamatan: "Ngaliyan" },
+            { No: 36, Nama: "Puskesmas Telogosari Kulon", Kategori: "Puskesmas", Alamat: "Jl. Taman Satrio Manah 2, Ds. Telogosari Kulon", Kecamatan: "Pedurungan" },
+            { No: 37, Nama: "Puskesmas Telogosari Wetan", Kategori: "Puskesmas", Alamat: "Jl. Soekarno-Hatta", Kecamatan: "Pedurungan" },
+            { No: 38, Nama: "Puskesmas Tugu", Kategori: "Puskesmas", Alamat: "Jl. Walisongo Km. 12", Kecamatan: "Tugu" },
+
+            // TERMINAL
+            { No: 1, Nama: "TERMINAL MANGKANG (TIPE A)", Kategori: "Terminal", Alamat: "Jl. Jend. Urip Sumoharjo KM 17", Kecamatan: "TUGU" },
+            { No: 2, Nama: "TERMINAL PENGGARON (TIPE B)", Kategori: "Terminal", Alamat: "Jl. Brigjen Sudiarto (Majapahit)", Kecamatan: "PEDURUNGAN" },
+            { No: 3, Nama: "TERMINAL TERBOYO (TIPE C/BARANG)", Kategori: "Terminal", Alamat: "Jl. Terboyo Raya", Kecamatan: "GENUK" },
+            { No: 4, Nama: "TERMINAL CANGKIRAN", Kategori: "Terminal", Alamat: "Jl. RM Hadi Soebeno", Kecamatan: "MIJEN" },
+            { No: 5, Nama: "TERMINAL GUNUNGPATI", Kategori: "Terminal", Alamat: "Jl. Raya Manyaran-Gunungpati", Kecamatan: "GUNUNGPATI" },
+            { No: 6, Nama: "TERMINAL BANYUMANIK (SUKUN)", Kategori: "Terminal", Alamat: "Jl. Perintis Kemerdekaan", Kecamatan: "BANYUMANIK" },
+            { No: 7, Nama: "SUB TERMINAL KARANGAYU", Kategori: "Terminal", Alamat: "Jl. Jend. Sudirman (Pasar Karangayu)", Kecamatan: "SEMARANG BARAT" },
+            { No: 8, Nama: "SUB TERMINAL USMAN JANATIN", Kategori: "Terminal", Alamat: "Jl. Usman Janatin", Kecamatan: "SEMARANG UTARA" },
+            { No: 9, Nama: "SUB TERMINAL BUBAKAN", Kategori: "Terminal", Alamat: "Jl. Patimura/Kartini (Kawasan Kota Lama)", Kecamatan: "SEMARANG TIMUR" },
+            { No: 10, Nama: "SUB TERMINAL PRPP", Kategori: "Terminal", Alamat: "Jl. Puri Anjasmoro", Kecamatan: "SEMARANG BARAT" },
+            { No: 11, Nama: "HALTE PEMUDA (TRANSIT POINT)", Kategori: "Terminal", Alamat: "Jl. Pemuda", Kecamatan: "SEMARANG TENGAH" },
+            { No: 12, Nama: "HALTE SIMPANG LIMA (TRANSIT POINT)", Kategori: "Terminal", Alamat: "Jl. Simpang Lima", Kecamatan: "SEMARANG SELATAN" },
+
+            // PASAR
+            { No: 1, Nama: "PASAR JOHAR (BARU)", Kategori: "Pasar", Alamat: "Jl. KH. Agus Salim, Kauman", Kecamatan: "SEMARANG TENGAH" },
+            { No: 2, Nama: "PASAR BULU", Kategori: "Pasar", Alamat: "Jl. Mgr. Sugiyopranoto No. 1", Kecamatan: "SEMARANG SELATAN" },
+            { No: 3, Nama: "PASAR PETERONGAN", Kategori: "Pasar", Alamat: "Jl. MT. Haryono No. 936", Kecamatan: "SEMARANG SELATAN" },
+            { No: 4, Nama: "PASAR KARANGAYU", Kategori: "Pasar", Alamat: "Jl. Jend. Sudirman No. 303", Kecamatan: "SEMARANG BARAT" },
+            { No: 5, Nama: "PASAR GAYAMSARI", Kategori: "Pasar", Alamat: "Jl. Gajah Raya No. 82", Kecamatan: "GAYAMSARI" },
+            { No: 6, Nama: "PASAR MANGKANG", Kategori: "Pasar", Alamat: "Jl. Raya Mangkang KM 15", Kecamatan: "TUGU" },
+            { No: 7, Nama: "PASAR JATINGALEH", Kategori: "Pasar", Alamat: "Jl. Teuku Umar", Kecamatan: "CANDISARI" },
+            { No: 8, Nama: "PASAR BANYUMANIK", Kategori: "Pasar", Alamat: "Jl. Jati Raya, Srondol Wetan", Kecamatan: "BANYUMANIK" },
+            { No: 9, Nama: "PASAR KEDUNGMUNDU", Kategori: "Pasar", Alamat: "Jl. Kedungmundu Raya", Kecamatan: "TEMBALANG" },
+            { No: 10, Nama: "PASAR GUNUNGPATI", Kategori: "Pasar", Alamat: "Jl. Raya Gunungpati", Kecamatan: "GUNUNGPATI" },
+            { No: 11, Nama: "PASAR MIJEN", Kategori: "Pasar", Alamat: "Jl. Raya Semarang-Boja", Kecamatan: "MIJEN" },
+            { No: 12, Nama: "PASAR JRAKAH", Kategori: "Pasar", Alamat: "Jl. Raya Tugu No. 12", Kecamatan: "TUGU" },
+            { No: 13, Nama: "PASAR NGALIYAN", Kategori: "Pasar", Alamat: "Jl. Prof. Dr. Hamka", Kecamatan: "NGALIYAN" },
+            { No: 14, Nama: "PASAR KARANGJATI", Kategori: "Pasar", Alamat: "Jl. Raya Karangjati", Kecamatan: "BANYUMANIK" },
+            { No: 15, Nama: "PASAR PEDURUNGAN", Kategori: "Pasar", Alamat: "Jl. Brigjen Sudiarto (Majapahit)", Kecamatan: "PEDURUNGAN" },
+            { No: 16, Nama: "PASAR GANEFU", Kategori: "Pasar", Alamat: "Jl. Raden Patah (Kawasan Kota Lama)", Kecamatan: "SEMARANG TIMUR" },
+            { No: 17, Nama: "PASAR LANGGAR", Kategori: "Pasar", Alamat: "Jl. KH. Agus Salim", Kecamatan: "SEMARANG TIMUR" },
+            { No: 18, Nama: "PASAR KANJENGAN", Kategori: "Pasar", Alamat: "Jl. KH. Agus Salim (Komplek Johar)", Kecamatan: "SEMARANG TENGAH" },
+            { No: 19, Nama: "PASAR DARGOR (DARURAT JOHAR)", Kategori: "Pasar", Alamat: "Jl. Arteri Soekarno Hatta", Kecamatan: "GAYAMSARI" },
+            { No: 20, Nama: "PASAR WONODRI", Kategori: "Pasar", Alamat: "Jl. Wonodri Baru", Kecamatan: "SEMARANG SELATAN" },
+            { No: 21, Nama: "PASAR RANDUSARI", Kategori: "Pasar", Alamat: "Jl. Kyai Saleh", Kecamatan: "SEMARANG SELATAN" },
+            { No: 22, Nama: "PASAR PREMPRAPATAN", Kategori: "Pasar", Alamat: "Jl. Premprapatan, Krobokan", Kecamatan: "SEMARANG BARAT" },
+            { No: 23, Nama: "PASAR SAMPANGAN (BARU)", Kategori: "Pasar", Alamat: "Jl. Menoreh Raya", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 24, Nama: "PASAR RASAMALA", Kategori: "Pasar", Alamat: "Jl. Rasamala Raya, Banyumanik", Kecamatan: "BANYUMANIK" },
+            { No: 25, Nama: "PASAR DAMAR", Kategori: "Pasar", Alamat: "Jl. Damar Raya, Banyumanik", Kecamatan: "BANYUMANIK" },
+            { No: 26, Nama: "PASAR JANGKRIK", Kategori: "Pasar", Alamat: "Jl. Citarum Selatan", Kecamatan: "SEMARANG TIMUR" },
+            { No: 27, Nama: "PASAR WARU", Kategori: "Pasar", Alamat: "Jl. Sawah Besar, Kaligawe", Kecamatan: "GAYAMSARI" },
+            { No: 28, Nama: "PASAR SURYOKUSUMO", Kategori: "Pasar", Alamat: "Jl. Suryokusumo, Tlogosari", Kecamatan: "PEDURUNGAN" },
+            { No: 29, Nama: "PASAR SATRIO MANAH", Kategori: "Pasar", Alamat: "Jl. Tlogosari Raya", Kecamatan: "PEDURUNGAN" },
+            { No: 30, Nama: "PASAR MRICAN", Kategori: "Pasar", Alamat: "Jl. Tentara Pelajar", Kecamatan: "CANDISARI" },
+            { No: 31, Nama: "PASAR KEMBANG KALISARI", Kategori: "Pasar", Alamat: "Jl. Dr. Sutomo", Kecamatan: "SEMARANG SELATAN" },
+            { No: 32, Nama: "PASAR BURUNG KARIMATA", Kategori: "Pasar", Alamat: "Jl. Kartini (Karimata)", Kecamatan: "SEMARANG TIMUR" },
+            { No: 33, Nama: "PASAR DAGO (JAJANAN PASAR)", Kategori: "Pasar", Alamat: "Jl. Barito", Kecamatan: "SEMARANG TIMUR" },
+            { No: 34, Nama: "PASAR INDUK MAEROKOCO", Kategori: "Pasar", Alamat: "Jl. Puri Anjasmoro", Kecamatan: "SEMARANG BARAT" },
+            { No: 35, Nama: "PASAR SIMONGAN", Kategori: "Pasar", Alamat: "Jl. Simongan Raya", Kecamatan: "SEMARANG BARAT" },
+            { No: 36, Nama: "PASAR MANYARAN", Kategori: "Pasar", Alamat: "Jl. Abdulrahman Saleh", Kecamatan: "SEMARANG BARAT" },
+            { No: 37, Nama: "PASAR ACE", Kategori: "Pasar", Alamat: "Jl. Raya Mijen", Kecamatan: "MIJEN" },
+            { No: 38, Nama: "PASAR CANGKIRAN", Kategori: "Pasar", Alamat: "Jl. Raya Cangkiran", Kecamatan: "MIJEN" },
+            { No: 39, Nama: "PASAR METESEH", Kategori: "Pasar", Alamat: "Jl. Prof. Suharso", Kecamatan: "TEMBALANG" },
+            { No: 40, Nama: "PASAR SENDOWO", Kategori: "Pasar", Alamat: "Jl. Sendowo (Kota Lama)", Kecamatan: "SEMARANG UTARA" },
+            { No: 41, Nama: "PASAR KOBONG (IKAN)", Kategori: "Pasar", Alamat: "Jl. Rejomulyo", Kecamatan: "SEMARANG TIMUR" },
+            { No: 42, Nama: "PASAR REJOMULYO", Kategori: "Pasar", Alamat: "Jl. Pengapon", Kecamatan: "SEMARANG TIMUR" },
+            { No: 43, Nama: "PASAR BANGETAYU", Kategori: "Pasar", Alamat: "Jl. Wolter Monginsidi", Kecamatan: "GENUK" },
+            { No: 44, Nama: "PASAR GENUK", Kategori: "Pasar", Alamat: "Jl. Raya Genuk - Kaligawe", Kecamatan: "GENUK" },
+            { No: 45, Nama: "PASAR KAPLING", Kategori: "Pasar", Alamat: "Jl. Telomoyo", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 46, Nama: "PASAR SIWALAN", Kategori: "Pasar", Alamat: "Jl. Siwalan, Gayamsari", Kecamatan: "GAYAMSARI" },
+            { No: 47, Nama: "PASAR BUGANGAN", Kategori: "Pasar", Alamat: "Jl. Bugangan Raya", Kecamatan: "SEMARANG TIMUR" },
+            { No: 48, Nama: "PASAR PROGO", Kategori: "Pasar", Alamat: "Jl. Progo, Citarum", Kecamatan: "SEMARANG TIMUR" },
+            { No: 49, Nama: "PASAR GABAHAN", Kategori: "Pasar", Alamat: "Jl. Gabahan, Pecinan", Kecamatan: "SEMARANG TENGAH" },
+            { No: 50, Nama: "PASAR KARANGAYU II (SAMPING)", Kategori: "Pasar", Alamat: "Jl. Kenconowungu", Kecamatan: "SEMARANG BARAT" },
+            { No: 51, Nama: "PASAR MANGKANG WETAN", Kategori: "Pasar", Alamat: "Jl. Raya Mangkang (Depan Terminal)", Kecamatan: "TUGU" },
+            { No: 52, Nama: "PASAR TUGU", Kategori: "Pasar", Alamat: "Jl. Walisongo KM 10", Kecamatan: "TUGU" },
+
+            // SPBU
+            { No: 1, Nama: "SPBU 41.502.01 (COCO Ahmad Yani)", Kategori: "SPBU", Alamat: "Jl. Ahmad Yani No. 157-159", Kecamatan: "SEMARANG SELATAN" },
+            { No: 2, Nama: "SPBU 41.502.02 (Sultan Agung)", Kategori: "SPBU", Alamat: "Jl. Sisingamangaraja No. 24", Kecamatan: "CANDISARI" },
+            { No: 3, Nama: "SPBU 41.502.14 (Kaligarang)", Kategori: "SPBU", Alamat: "Jl. Kaligarang No. 16", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 4, Nama: "SPBU 41.502.20 (Srondol)", Kategori: "SPBU", Alamat: "Jl. Setiabudi No. 205", Kecamatan: "BANYUMANIK" },
+            { No: 5, Nama: "SPBU 43.502.01 (Lamper)", Kategori: "SPBU", Alamat: "Jl. Lamper Tengah No. 671E", Kecamatan: "SEMARANG SELATAN" },
+            { No: 6, Nama: "SPBU 44.501.01 (Penggaron)", Kategori: "SPBU", Alamat: "Jl. Brigjen Sudiarto KM 11", Kecamatan: "PEDURUNGAN" },
+            { No: 7, Nama: "SPBU 44.501.02 (Arteri Utara)", Kategori: "SPBU", Alamat: "Jl. Yos Sudarso (Arteri Utara)", Kecamatan: "SEMARANG UTARA" },
+            { No: 8, Nama: "SPBU 44.501.03 (Raya Genuk)", Kategori: "SPBU", Alamat: "Jl. Raya Genuk", Kecamatan: "GENUK" },
+            { No: 9, Nama: "SPBU 44.501.04 (Gayamsari)", Kategori: "SPBU", Alamat: "Jl. Majapahit No. 150", Kecamatan: "GAYAMSARI" },
+            { No: 10, Nama: "SPBU 44.501.05 (Mangkang)", Kategori: "SPBU", Alamat: "Jl. Raya Mangkang KM 16", Kecamatan: "TUGU" },
+            { No: 11, Nama: "SPBU 44.501.07 (Yos Sudarso)", Kategori: "SPBU", Alamat: "Jl. Yos Sudarso No. 6", Kecamatan: "SEMARANG BARAT" },
+            { No: 12, Nama: "SPBU 44.501.09 (Sudirman)", Kategori: "SPBU", Alamat: "Jl. Jend. Sudirman No. 20", Kecamatan: "SEMARANG BARAT" },
+            { No: 13, Nama: "SPBU 44.501.10 (Cendrawasih)", Kategori: "SPBU", Alamat: "Jl. Cendrawasih No. 1", Kecamatan: "SEMARANG UTARA" },
+            { No: 14, Nama: "SPBU 44.501.11 (Trimulyo)", Kategori: "SPBU", Alamat: "Jl. Raya Genuk (Trimulyo)", Kecamatan: "GENUK" },
+            { No: 15, Nama: "SPBU 44.501.12 (Poncol)", Kategori: "SPBU", Alamat: "Jl. Imam Bonjol No. 122-124", Kecamatan: "SEMARANG TENGAH" },
+            { No: 16, Nama: "SPBU 44.501.13 (Ngaliyan)", Kategori: "SPBU", Alamat: "Jl. Prof. Dr. Hamka No. 60", Kecamatan: "NGALIYAN" },
+            { No: 17, Nama: "SPBU 44.501.14 (Randugarut)", Kategori: "SPBU", Alamat: "Jl. Raya Randugarut", Kecamatan: "TUGU" },
+            { No: 18, Nama: "SPBU 44.501.15 (Majapahit Asaya)", Kategori: "SPBU", Alamat: "Jl. Majapahit No. 224", Kecamatan: "PEDURUNGAN" },
+            { No: 19, Nama: "SPBU 44.501.16 (Pengapon)", Kategori: "SPBU", Alamat: "Jl. Pengapon No. 2", Kecamatan: "SEMARANG TIMUR" },
+            { No: 20, Nama: "SPBU 44.501.18 (Citarum)", Kategori: "SPBU", Alamat: "Jl. Citarum - Pedurungan", Kecamatan: "SEMARANG TIMUR" },
+            { No: 21, Nama: "SPBU 44.501.19 (Pamularsih)", Kategori: "SPBU", Alamat: "Jl. Pamularsih Raya", Kecamatan: "SEMARANG BARAT" },
+            { No: 22, Nama: "SPBU 44.501.20 (Abdurrahman Saleh)", Kategori: "SPBU", Alamat: "Jl. Abdul Rahman Saleh No. 296", Kecamatan: "SEMARANG BARAT" },
+            { No: 23, Nama: "SPBU 44.501.21 (Dr. Cipto)", Kategori: "SPBU", Alamat: "Jl. Dr. Cipto No. 152", Kecamatan: "SEMARANG TIMUR" },
+            { No: 24, Nama: "SPBU 44.501.22 (Sampangan)", Kategori: "SPBU", Alamat: "Jl. Kelud Raya", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 25, Nama: "SPBU 44.501.23 (Krapyak)", Kategori: "SPBU", Alamat: "Jl. Siliwangi No. 576", Kecamatan: "SEMARANG BARAT" },
+            { No: 26, Nama: "SPBU 44.501.24 (Indraprasta)", Kategori: "SPBU", Alamat: "Jl. Indraprasta No. 22", Kecamatan: "SEMARANG TENGAH" },
+            { No: 27, Nama: "SPBU 44.501.25 (Wolter Monginsidi)", Kategori: "SPBU", Alamat: "Jl. Wolter Monginsidi No. 88B", Kecamatan: "GENUK" },
+            { No: 28, Nama: "SPBU 44.501.26 (Soekarno Hatta)", Kategori: "SPBU", Alamat: "Jl. Arteri Soekarno-Hatta", Kecamatan: "PEDURUNGAN" },
+            { No: 29, Nama: "SPBU 44.501.27 (Tambak Aji)", Kategori: "SPBU", Alamat: "Jl. Walisongo", Kecamatan: "NGALIYAN" },
+            { No: 30, Nama: "SPBU 44.501.29 (Mangkang Kulon)", Kategori: "SPBU", Alamat: "Jl. Raya Semarang-Kendal KM 14", Kecamatan: "TUGU" },
+            { No: 31, Nama: "SPBU 44.501.30 (Simongan)", Kategori: "SPBU", Alamat: "Jl. Simongan Raya", Kecamatan: "SEMARANG BARAT" },
+            { No: 32, Nama: "SPBU 44.501.31 (Gajah Raya)", Kategori: "SPBU", Alamat: "Jl. Gajah Raya", Kecamatan: "GAYAMSARI" },
+            { No: 33, Nama: "SPBU 44.501.32 (Tlogomulyo)", Kategori: "SPBU", Alamat: "Jl. Wolter Monginsidi, Tlogomulyo", Kecamatan: "PEDURUNGAN" },
+            { No: 34, Nama: "SPBU 44.501.33 (Kalipancur)", Kategori: "SPBU", Alamat: "Jl. Untung Suropati Kav. 173", Kecamatan: "NGALIYAN" },
+            { No: 35, Nama: "SPBU 44.501.34 (Pedurungan)", Kategori: "SPBU", Alamat: "Jl. Brigjen Sudiarto No. 601", Kecamatan: "PEDURUNGAN" },
+            { No: 36, Nama: "SPBU 44.501.35 (Kaligawe)", Kategori: "SPBU", Alamat: "Jl. Raya Kaligawe No. 25", Kecamatan: "GAYAMSARI" },
+            { No: 37, Nama: "SPBU 44.501.36 (Terboyo)", Kategori: "SPBU", Alamat: "Jl. Raya Kaligawe - Genuk", Kecamatan: "GENUK" },
+            { No: 38, Nama: "SPBU 44.501.37 (Dr. Cipto 2)", Kategori: "SPBU", Alamat: "Jl. Dr. Cipto No. 29", Kecamatan: "SEMARANG TIMUR" },
+            { No: 39, Nama: "SPBU 44.501.38 (Plamongan)", Kategori: "SPBU", Alamat: "Jl. Sarwo Edi Wibowo No. 70", Kecamatan: "PEDURUNGAN" },
+            { No: 40, Nama: "SPBU 44.501.39 (Pelabuhan)", Kategori: "SPBU", Alamat: "Jl. Komdor Laut Yos Sudarso", Kecamatan: "SEMARANG UTARA" },
+            { No: 41, Nama: "SPBU 44.501.40 (Krobokan)", Kategori: "SPBU", Alamat: "Jl. Jend. Sudirman No. 31", Kecamatan: "SEMARANG BARAT" },
+            { No: 42, Nama: "SPBU 44.501.41 (Pemuda)", Kategori: "SPBU", Alamat: "Jl. Pemuda No. 59-63", Kecamatan: "SEMARANG TENGAH" },
+            { No: 43, Nama: "SPBU 44.501.42 (Genuksari)", Kategori: "SPBU", Alamat: "Jl. Genuksari - Karangroto", Kecamatan: "GENUK" },
+            { No: 44, Nama: "SPBU 44.502.01 (S. Parman)", Kategori: "SPBU", Alamat: "Jl. S. Parman No. 40", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 45, Nama: "SPBU 44.502.02 (Sukun)", Kategori: "SPBU", Alamat: "Jl. Perintis Kemerdekaan", Kecamatan: "BANYUMANIK" },
+            { No: 46, Nama: "SPBU 44.502.03 (Banyumanik)", Kategori: "SPBU", Alamat: "Jl. Perintis Kemerdekaan No. 177", Kecamatan: "BANYUMANIK" },
+            { No: 47, Nama: "SPBU 44.502.04 (Undip)", Kategori: "SPBU", Alamat: "Jl. Prof. Soedarto SH, Tembalang", Kecamatan: "TEMBALANG" },
+            { No: 48, Nama: "SPBU 44.502.05 (Pandanaran)", Kategori: "SPBU", Alamat: "Jl. Pandanaran No. 105", Kecamatan: "SEMARANG SELATAN" },
+            { No: 49, Nama: "SPBU 44.502.07 (Sriwijaya)", Kategori: "SPBU", Alamat: "Jl. Sriwijaya No. 4", Kecamatan: "CANDISARI" },
+            { No: 50, Nama: "SPBU 44.502.08 (Kedungmundu)", Kategori: "SPBU", Alamat: "Jl. Kedungmundu No. 18", Kecamatan: "TEMBALANG" },
+            { No: 51, Nama: "SPBU 44.502.09 (BSB Mijen)", Kategori: "SPBU", Alamat: "Jl. Raya Semarang-Boja KM 6", Kecamatan: "MIJEN" },
+            { No: 52, Nama: "SPBU 44.502.10 (Ketileng)", Kategori: "SPBU", Alamat: "Jl. Ketileng Raya", Kecamatan: "TEMBALANG" },
+            { No: 53, Nama: "SPBU 44.502.11 (Sumurboto)", Kategori: "SPBU", Alamat: "Jl. Ngesrep Timur V", Kecamatan: "BANYUMANIK" },
+            { No: 54, Nama: "SPBU 44.502.12 (Tanah Mas)", Kategori: "SPBU", Alamat: "Jl. Arteri Yos Sudarso (Tanah Mas)", Kecamatan: "SEMARANG UTARA" },
+            { No: 55, Nama: "SPBU 44.502.13 (Gajahmungkur)", Kategori: "SPBU", Alamat: "Jl. Menoreh Raya", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 56, Nama: "SPBU 44.502.14 (Milo)", Kategori: "SPBU", Alamat: "Jl. Dr. Cipto No. 254", Kecamatan: "SEMARANG TIMUR" },
+            { No: 57, Nama: "SPBU 44.502.15 (Gunungpati)", Kategori: "SPBU", Alamat: "Jl. Raya Gunungpati", Kecamatan: "GUNUNGPATI" },
+            { No: 58, Nama: "SPBU 44.502.16 (Sigar Bencah)", Kategori: "SPBU", Alamat: "Jl. Imam Soeparto", Kecamatan: "TEMBALANG" },
+            { No: 59, Nama: "SPBU 44.502.17 (Meteseh)", Kategori: "SPBU", Alamat: "Jl. Prof. Suharso, Meteseh", Kecamatan: "TEMBALANG" },
+            { No: 60, Nama: "SPBU 44.502.18 (Manyaran)", Kategori: "SPBU", Alamat: "Jl. Abdulrahman Saleh", Kecamatan: "SEMARANG BARAT" },
+            { No: 61, Nama: "SPBU 44.502.19 (Pudakpayung)", Kategori: "SPBU", Alamat: "Jl. Perintis Kemerdekaan", Kecamatan: "BANYUMANIK" },
+            { No: 62, Nama: "SPBU 44.502.21 (Unnes)", Kategori: "SPBU", Alamat: "Jl. Raya Sekaran (Dekat UNNES)", Kecamatan: "GUNUNGPATI" },
+            { No: 63, Nama: "SPBU 44.502.22 (Dr. Wahidin)", Kategori: "SPBU", Alamat: "Jl. Dr. Wahidin No. 213", Kecamatan: "CANDISARI" },
+            { No: 64, Nama: "SPBU 44.502.23 (Kedungpane)", Kategori: "SPBU", Alamat: "Jl. Untung Suropati, Kedungpane", Kecamatan: "MIJEN" },
+            { No: 65, Nama: "SPBU 44.502.24 (Bubakan)", Kategori: "SPBU", Alamat: "Jl. RM Hadi Soebeno", Kecamatan: "MIJEN" },
+            { No: 66, Nama: "SPBU 44.502.25 (Cangkiran)", Kategori: "SPBU", Alamat: "Jl. Raya Cangkiran-Gunungpati", Kecamatan: "MIJEN" },
+            { No: 67, Nama: "SPBU 44.502.26 (Unika)", Kategori: "SPBU", Alamat: "Jl. Pawiyatan Luhur (Depan UNIKA)", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 68, Nama: "SPBU 44.502.34 (Tambangan)", Kategori: "SPBU", Alamat: "Jl. Raya Semarang-Boja", Kecamatan: "MIJEN" },
+
+            // UNIVERSITAS
+            { No: 1, Nama: "UNIVERSITAS DIPONEGORO (UNDIP)", Kategori: "Universitas", Alamat: "Jl. Prof. Sudarto SH, Tembalang", Kecamatan: "TEMBALANG" },
+            { No: 2, Nama: "UNIVERSITAS NEGERI SEMARANG (UNNES)", Kategori: "Universitas", Alamat: "Jl. Raya Sekaran, Gunungpati", Kecamatan: "GUNUNGPATI" },
+            { No: 3, Nama: "UIN WALISONGO SEMARANG", Kategori: "Universitas", Alamat: "Jl. Walisongo No.3-5, Tambakaji", Kecamatan: "NGALIYAN" },
+            { No: 4, Nama: "UNIVERSITAS ISLAM SULTAN AGUNG (UNISSULA)", Kategori: "Universitas", Alamat: "Jl. Raya Kaligawe KM 4", Kecamatan: "GENUK" },
+            { No: 5, Nama: "UNIVERSITAS DIAN NUSWANTORO (UDINUS)", Kategori: "Universitas", Alamat: "Jl. Imam Bonjol No.207", Kecamatan: "SEMARANG TENGAH" },
+            { No: 6, Nama: "UNIVERSITAS KATOLIK SOEGIJAPRANATA (UNIKA)", Kategori: "Universitas", Alamat: "Jl. Pawiyatan Luhur IV/1, Bendan Dhuwur", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 7, Nama: "UNIVERSITAS MUHAMMADIYAH SEMARANG (UNIMUS)", Kategori: "Universitas", Alamat: "Jl. Kedungmundu Raya No.18", Kecamatan: "TEMBALANG" },
+            { No: 8, Nama: "UNIVERSITAS SEMARANG (USM)", Kategori: "Universitas", Alamat: "Jl. Soekarno Hatta, Tlogosari", Kecamatan: "PEDURUNGAN" },
+            { No: 9, Nama: "UNIVERSITAS PGRI SEMARANG (UPGRIS)", Kategori: "Universitas", Alamat: "Jl. Sidodadi Timur No.24", Kecamatan: "SEMARANG TIMUR" },
+            { No: 10, Nama: "UNIVERSITAS 17 AGUSTUS 1945 (UNTAG)", Kategori: "Universitas", Alamat: "Jl. Pawiyatan Luhur, Bendan Dhuwur", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 11, Nama: "UNIVERSITAS WAHID HASYIM (UNWAHAS)", Kategori: "Universitas", Alamat: "Jl. Menoreh Tengah X/22, Sampangan", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 12, Nama: "POLITEKNIK NEGERI SEMARANG (POLINES)", Kategori: "Universitas", Alamat: "Jl. Prof. Sudarto SH, Tembalang", Kecamatan: "TEMBALANG" },
+            { No: 13, Nama: "POLITEKNIK ILMU PELAYARAN (PIP) SEMARANG", Kategori: "Universitas", Alamat: "Jl. Singosari No.2a, Wonodri", Kecamatan: "SEMARANG SELATAN" },
+            { No: 14, Nama: "UNIVERSITAS STIKUBANK (UNISBANK)", Kategori: "Universitas", Alamat: "Jl. Tri Lomba Juang No.1 (Kampus Mugas)", Kecamatan: "SEMARANG SELATAN" },
+            { No: 15, Nama: "UNIVERSITAS AKI (UNAKI)", Kategori: "Universitas", Alamat: "Jl. Imam Bonjol No.15-17", Kecamatan: "SEMARANG UTARA" },
+            { No: 16, Nama: "UNIVERSITAS PANDANARAN (UNPAND)", Kategori: "Universitas", Alamat: "Jl. Banjarsari Barat No.1", Kecamatan: "TEMBALANG" },
+            { No: 17, Nama: "UNIVERSITAS IVET (UNIVET)", Kategori: "Universitas", Alamat: "Jl. Pawiyatan Luhur IV/17", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 18, Nama: "UNIVERSITAS HALIM SANUSI (UHS)", Kategori: "Universitas", Alamat: "Jl. Kartini No.13", Kecamatan: "SEMARANG TIMUR" },
+            { No: 19, Nama: "UNIVERSITAS NASIONAL KARANGTURI", Kategori: "Universitas", Alamat: "Jl. Raden Patah No.182-192", Kecamatan: "SEMARANG TIMUR" },
+            { No: 20, Nama: "POLITEKNIK MARITIM NEGERI INDONESIA (POLIMARIN)", Kategori: "Universitas", Alamat: "Jl. Pawiyatan Luhur I/1", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 21, Nama: "SEKOLAH TINGGI MARITIM DAN TRANSPOR (STIMART) AMNI", Kategori: "Universitas", Alamat: "Jl. Soekarno Hatta No.180", Kecamatan: "PEDURUNGAN" },
+            { No: 22, Nama: "POLITEKNIK BUMI AKPELNI", Kategori: "Universitas", Alamat: "Jl. Pawiyatan Luhur II/17", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 23, Nama: "STIE BANK BPD JATENG", Kategori: "Universitas", Alamat: "Jl. Soekarno Hatta No.88", Kecamatan: "PEDURUNGAN" },
+            { No: 24, Nama: "STIE DHARMAPUTRA", Kategori: "Universitas", Alamat: "Jl. Pamularsih Raya No.16", Kecamatan: "SEMARANG BARAT" },
+            { No: 25, Nama: "SEKOLAH TINGGI ILMU PERTANIAN FARMING (STIP)", Kategori: "Universitas", Alamat: "Jl. Pawiyatan Luhur IV/15", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 26, Nama: "STIKES TELOGOREJO", Kategori: "Universitas", Alamat: "Jl. Puri Anjasmoro / Jl. Arteri Yos Sudarso", Kecamatan: "SEMARANG BARAT" },
+            { No: 27, Nama: "STIKES ST. ELISABETH", Kategori: "Universitas", Alamat: "Jl. Kawi No.11", Kecamatan: "CANDISARI" },
+            { No: 28, Nama: "STIKES KARYA HUSADA", Kategori: "Universitas", Alamat: "Jl. Kompol R. Soekanto No.46", Kecamatan: "TEMBALANG" },
+            { No: 29, Nama: "UNIVERSITAS STEKOM", Kategori: "Universitas", Alamat: "Jl. Majapahit No. 605", Kecamatan: "PEDURUNGAN" },
+            { No: 30, Nama: "POLITEKNIK PEKERJAAN UMUM (PU)", Kategori: "Universitas", Alamat: "Jl. Prof. Soedarto SH, Tembalang", Kecamatan: "TEMBALANG" },
+            { No: 31, Nama: "AKADEMI KEPOLISIAN (AKPOL)", Kategori: "Universitas", Alamat: "Jl. Sultan Agung No.131", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 32, Nama: "SEKOLAH TINGGI TEOLOGI (STT) SIMPSON", Kategori: "Universitas", Alamat: "Jl. Agung No. 12", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 33, Nama: "SEKOLAH TINGGI ILMU FARMASI (STIFAR)", Kategori: "Universitas", Alamat: "Jl. Letjen Sarwo Edie Wibowo Km 1", Kecamatan: "PEDURUNGAN" },
+            { No: 34, Nama: "POLITEKNIK KESEHATAN KEMENKES (POLTEKKES) SEMARANG", Kategori: "Universitas", Alamat: "Jl. Tirto Agung, Pedalangan", Kecamatan: "BANYUMANIK" },
+            { No: 35, Nama: "AKADEMI STATISTIKA (AIS) MUHAMMADIYAH", Kategori: "Universitas", Alamat: "Jl. Prof. Dr. Hamka (Ngaliyan)", Kecamatan: "NGALIYAN" },
+            { No: 36, Nama: "AKADEMI KESEJAHTERAAN SOSIAL (AKS) IBU KARTINI", Kategori: "Universitas", Alamat: "Jl. Sultan Agung No.77", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 37, Nama: "STIE PARIWISATA INDONESIA (STIEPARI)", Kategori: "Universitas", Alamat: "Jl. Bendan Ngisor", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 38, Nama: "STIE TOTALWIN", Kategori: "Universitas", Alamat: "Jl. Gedung Batu Tengah No.159", Kecamatan: "SEMARANG BARAT" },
+            { No: 39, Nama: "UNIVERSITAS MARITIM AMNI (UNIMAR)", Kategori: "Universitas", Alamat: "Jl. Soekarno-Hatta No. 180", Kecamatan: "PEDURUNGAN" },
+            { No: 40, Nama: "POLITEKNIK BINA TRADA", Kategori: "Universitas", Alamat: "Jl. Sambiroto Raya No.64", Kecamatan: "TEMBALANG" },
+            { No: 41, Nama: "AKADEMI FARMASI THERESIANA", Kategori: "Universitas", Alamat: "Jl. Gajah Mada No.166", Kecamatan: "SEMARANG TENGAH" },
+            { No: 42, Nama: "SEKOLAH TINGGI ELEKTRONIKA DAN KOMPUTER (STEKOM)", Kategori: "Universitas", Alamat: "Jl. Majapahit No. 605", Kecamatan: "PEDURUNGAN" },
+            { No: 43, Nama: "INSTITUT TEKNOLOGI DAN BISNIS (ITB) SEMARANG", Kategori: "Universitas", Alamat: "Jl. Sudirman No. 287", Kecamatan: "SEMARANG BARAT" },
+            { No: 44, Nama: "AKADEMI PELAYARAN NIAGA (AKPELNI)", Kategori: "Universitas", Alamat: "Jl. Pawiyatan Luhur II/17", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 45, Nama: "STIKES HAKLI", Kategori: "Universitas", Alamat: "Jl. Dr. Ismangil No.16", Kecamatan: "SEMARANG BARAT" },
+            { No: 46, Nama: "STIE WIDYA MANGGALA", Kategori: "Universitas", Alamat: "Jl. Sriwijaya No.32", Kecamatan: "SEMARANG SELATAN" },
+            { No: 47, Nama: "STIE SEMARANG", Kategori: "Universitas", Alamat: "Jl. Menoreh Utara Raya No.11", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 48, Nama: "UNIVERSITAS SULTAN FATAH (UNISFAT)", Kategori: "Universitas", Alamat: "Jl. Raya Semarang-Demak KM 8", Kecamatan: "GENUK" },
+            { No: 49, Nama: "SEKOLAH TINGGI BIOTEKNOLOGI STARI", Kategori: "Universitas", Alamat: "Jl. Arteri Yos Sudarso No.1", Kecamatan: "SEMARANG UTARA" },
+            { No: 50, Nama: "UNIVERSITAS MUHAMMADIYAH SEMARANG (KAMPUS 2)", Kategori: "Universitas", Alamat: "Jl. Kasipah No.12", Kecamatan: "CANDISARI" },
+
+            // GEREJA
+            { No: 1, Nama: "GEREJA KATEDRAL (ST. PERAWAN MARIA RATU ROSARIO SUCI)", Kategori: "Gereja", Alamat: "Jl. Pandanaran No.9, Randusari", Kecamatan: "SEMARANG SELATAN" },
+            { No: 2, Nama: "GEREJA BLENDUK (GPIB IMMANUEL)", Kategori: "Gereja", Alamat: "Jl. Letjen Suprapto No.32, Tanjung Mas", Kecamatan: "SEMARANG UTARA" },
+            { No: 3, Nama: "GEREJA ST. YUSUP (GEDANGAN)", Kategori: "Gereja", Alamat: "Jl. Ronggowarsito No.11, Rejomulyo", Kecamatan: "SEMARANG TIMUR" },
+            { No: 4, Nama: "JKI INJIL KERAJAAN (HOLY STADIUM)", Kategori: "Gereja", Alamat: "Kawasan Grand Marina, Tawangsari", Kecamatan: "SEMARANG BARAT" },
+            { No: 5, Nama: "GEREJA ST. FRANSISKUS XAVERIUS (KEBON DALEM)", Kategori: "Gereja", Alamat: "Jl. Gang Pinggir No.62", Kecamatan: "SEMARANG TENGAH" },
+            { No: 6, Nama: "GEREJA KELUARGA KUDUS (ATMODIRONO)", Kategori: "Gereja", Alamat: "Jl. Atmodirono No.8, Wonodri", Kecamatan: "SEMARANG SELATAN" },
+            { No: 7, Nama: "GKI BERINGIN", Kategori: "Gereja", Alamat: "Jl. Kapten Piere Tendean No.15", Kecamatan: "SEMARANG TENGAH" },
+            { No: 8, Nama: "GEREJA ST. ATHANASIUS AGUNG (KARANGPANAS)", Kategori: "Gereja", Alamat: "Jl. Dr. Wahidin No.108, Jatingaleh", Kecamatan: "CANDISARI" },
+            { No: 9, Nama: "GEREJA ST. THERESIA (BONGSARI)", Kategori: "Gereja", Alamat: "Jl. Puspowarno Raya, Bojongsalaman", Kecamatan: "SEMARANG BARAT" },
+            { No: 10, Nama: "GEREJA HATI KUDUS YESUS (TANAH MAS)", Kategori: "Gereja", Alamat: "Jl. Kokrosono Kav. 40-42", Kecamatan: "SEMARANG UTARA" },
+            { No: 11, Nama: "GIA DR. CIPTO (GEREJA ISA ALMASIH)", Kategori: "Gereja", Alamat: "Jl. Dr. Cipto No.147", Kecamatan: "SEMARANG TIMUR" },
+            { No: 12, Nama: "GKI PETERONGAN", Kategori: "Gereja", Alamat: "Jl. Kompol Maksum No.310", Kecamatan: "SEMARANG SELATAN" },
+            { No: 13, Nama: "GBI GAJAHMADA", Kategori: "Gereja", Alamat: "Jl. Gajahmada No.78-86", Kecamatan: "SEMARANG TENGAH" },
+            { No: 14, Nama: "GEREJA ST. MARIA FATIMA", Kategori: "Gereja", Alamat: "Jl. Kanfer Raya No.49, Banyumanik", Kecamatan: "BANYUMANIK" },
+            { No: 15, Nama: "GEREJA ST. PETRUS (SAMBIROTO)", Kategori: "Gereja", Alamat: "Jl. Arumsari, Sambiroto", Kecamatan: "TEMBALANG" },
+            { No: 16, Nama: "HKBP KERTANEGARA", Kategori: "Gereja", Alamat: "Jl. Kertanegara Selatan No.1", Kecamatan: "SEMARANG SELATAN" },
+            { No: 17, Nama: "GEREJA ST. PAULUS (SENDANGGUWO)", Kategori: "Gereja", Alamat: "Jl. Dr. Muwardi Raya VII No.7", Kecamatan: "PEDURUNGAN" },
+            { No: 18, Nama: "GKJ WISMA PANUNGGAL", Kategori: "Gereja", Alamat: "Jl. Tentara Pelajar No.53", Kecamatan: "CANDISARI" },
+            { No: 19, Nama: "GEREJA ST. MIKAEL (SEMARANG INDAH)", Kategori: "Gereja", Alamat: "Komplek Semarang Indah Blok C2", Kecamatan: "SEMARANG BARAT" },
+            { No: 20, Nama: "GEREJA ST. IGNATIUS (KRAPYAK)", Kategori: "Gereja", Alamat: "Jl. Subali Raya No.158", Kecamatan: "SEMARANG BARAT" },
+            { No: 21, Nama: "GKJ KABLUK", Kategori: "Gereja", Alamat: "Jl. Brigjen Sudiarto No.140A", Kecamatan: "GAYAMSARI" },
+            { No: 22, Nama: "JKI HIGHER THAN EVER", Kategori: "Gereja", Alamat: "Jl. Arteri Yos Sudarso", Kecamatan: "SEMARANG UTARA" },
+            { No: 23, Nama: "GKI KARANGSARU", Kategori: "Gereja", Alamat: "Jl. Karangsaru No.2", Kecamatan: "SEMARANG TENGAH" },
+            { No: 24, Nama: "GEREJA ST. MARKUS (PURWOSARI)", Kategori: "Gereja", Alamat: "Jl. Patriot Selatan No.83", Kecamatan: "SEMARANG UTARA" },
+            { No: 25, Nama: "GKJ NGESREP", Kategori: "Gereja", Alamat: "Jl. Ngesrep Barat VI/1", Kecamatan: "BANYUMANIK" },
+            { No: 26, Nama: "GEREJA ST. PETRUS KRISOLOGUS (BSB)", Kategori: "Gereja", Alamat: "Jalan East CBD 1 No.2, BSB City", Kecamatan: "MIJEN" },
+            { No: 27, Nama: "GKI TAMAN MAJAPAHIT", Kategori: "Gereja", Alamat: "Jl. Taman Majapahit Blok EE-52", Kecamatan: "PEDURUNGAN" },
+            { No: 28, Nama: "GEREJA ST. PAULUS (SAMPANGAN)", Kategori: "Gereja", Alamat: "Jl. Menoreh Utara Raya No.5-7", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 29, Nama: "GKJ NGALIYAN", Kategori: "Gereja", Alamat: "Jl. Wismasari Raya No.5", Kecamatan: "NGALIYAN" },
+            { No: 30, Nama: "GKI NGALIYAN", Kategori: "Gereja", Alamat: "Jl. Prof. Dr. Hamka (Ruko Ngaliyan Square)", Kecamatan: "NGALIYAN" },
+            { No: 31, Nama: "GKJ TUGU", Kategori: "Gereja", Alamat: "Jl. Raya Semarang-Kendal KM 15, Mangkang", Kecamatan: "TUGU" },
+            { No: 32, Nama: "GKJ MIJEN", Kategori: "Gereja", Alamat: "Jl. RM. Hadi Soebeno Sosrowardoyo", Kecamatan: "MIJEN" },
+            { No: 33, Nama: "GBI NGALIYAN", Kategori: "Gereja", Alamat: "Jl. Prof. Dr. Hamka No.17", Kecamatan: "NGALIYAN" },
+            { No: 34, Nama: "GPdI MANGKANG", Kategori: "Gereja", Alamat: "Jl. Jend. Urip Sumoharjo", Kecamatan: "TUGU" },
+            { No: 35, Nama: "GIA JATISARI", Kategori: "Gereja", Alamat: "Jl. Perum Jatisari Permai", Kecamatan: "MIJEN" },
+            { No: 36, Nama: "GEREJA ST. THERESIA AVILA (CANGKIRAN)", Kategori: "Gereja", Alamat: "Jl. Raya Cangkiran", Kecamatan: "MIJEN" },
+            { No: 37, Nama: "GEREJA ST. MARTINUS (MANGKANG)", Kategori: "Gereja", Alamat: "Jl. Urip Sumoharjo", Kecamatan: "TUGU" },
+            { No: 38, Nama: "GBI HOUSE OF GRACE BSB", Kategori: "Gereja", Alamat: "Ruko Ivy Park, Citraland BSB", Kecamatan: "MIJEN" },
+            { No: 39, Nama: "GSPDI FILADELFIA", Kategori: "Gereja", Alamat: "Jl. Honggowongso, Ngaliyan", Kecamatan: "NGALIYAN" },
+            { No: 40, Nama: "GKJ CANGKIRAN", Kategori: "Gereja", Alamat: "Jl. RM. Hadi Soebeno", Kecamatan: "MIJEN" },
+            { No: 41, Nama: "GEREJA KEBANGUNAN KALAM ALLAH (GKKA)", Kategori: "Gereja", Alamat: "Jl. Bukit Beringin Lestari", Kecamatan: "NGALIYAN" },
+            { No: 42, Nama: "GIA PRINGGADING", Kategori: "Gereja", Alamat: "Jl. Pringgading No.20", Kecamatan: "SEMARANG TENGAH" },
+            { No: 43, Nama: "GKJ GENUK", Kategori: "Gereja", Alamat: "Jl. Padi Raya No.3, Genuk Indah", Kecamatan: "GENUK" },
+            { No: 44, Nama: "GKI SARIMULYO", Kategori: "Gereja", Alamat: "Jl. Rejosari V No.12", Kecamatan: "SEMARANG TIMUR" },
+            { No: 45, Nama: "GEREJA BAPTIS PERTAMA", Kategori: "Gereja", Alamat: "Jl. Moh. Suyudi No.50", Kecamatan: "SEMARANG TENGAH" },
+            { No: 46, Nama: "GPIB TAMANSARI", Kategori: "Gereja", Alamat: "Jl. Gelatik No.10, Kota Lama", Kecamatan: "SEMARANG UTARA" },
+            { No: 47, Nama: "GKI SENDOWO", Kategori: "Gereja", Alamat: "Jl. Sendowo No.6", Kecamatan: "SEMARANG UTARA" },
+            { No: 48, Nama: "GKJ SEMARANG BARAT", Kategori: "Gereja", Alamat: "Jl. Hasanudin No.12", Kecamatan: "SEMARANG UTARA" },
+            { No: 49, Nama: "GEREJA KRISTEN KUDUS INDONESIA (GKKI)", Kategori: "Gereja", Alamat: "Jl. Mangunsarkoro No.15", Kecamatan: "SEMARANG TENGAH" },
+            { No: 50, Nama: "GEREJA PENTAKOSTA DI INDONESIA (GPdI) KETILENG", Kategori: "Gereja", Alamat: "Jl. Ketileng Raya No.23", Kecamatan: "TEMBALANG" },
+
+            // RUMAH SAKIT
+            { No: 1, Nama: "RSUP Dr. KARIADI", Kategori: "Rumah Sakit", Alamat: "Jl. Dr. Sutomo No.16, Randusari", Kecamatan: "SEMARANG SELATAN" },
+            { No: 2, Nama: "RSUD K.R.M.T. WONGSONEGORO", Kategori: "Rumah Sakit", Alamat: "Jl. Fatmawati No.1, Mangunharjo", Kecamatan: "TEMBALANG" },
+            { No: 3, Nama: "RSUD TUGUREJO", Kategori: "Rumah Sakit", Alamat: "Jl. Walisongo KM 8.5, Tambakaji", Kecamatan: "NGALIYAN" },
+            { No: 4, Nama: "RS BHAYANGKARA (POLRI)", Kategori: "Rumah Sakit", Alamat: "Jl. Majapahit No.140, Gayamsari", Kecamatan: "GAYAMSARI" },
+            { No: 5, Nama: "RS BHAKTI WIRA TAMTAMA (TNI AD)", Kategori: "Rumah Sakit", Alamat: "Jl. Dr. Sutomo No.17, Barusari", Kecamatan: "SEMARANG SELATAN" },
+            { No: 6, Nama: "RSJD Dr. AMINO GONDOHUTOMO (JIWA)", Kategori: "Rumah Sakit", Alamat: "Jl. Brigjen Sudiarto No.347, Gemah", Kecamatan: "PEDURUNGAN" },
+            { No: 7, Nama: "RSI SULTAN AGUNG", Kategori: "Rumah Sakit", Alamat: "Jl. Raya Kaligawe KM 4", Kecamatan: "GENUK" },
+            { No: 8, Nama: "SMC RS TELOGOREJO", Kategori: "Rumah Sakit", Alamat: "Jl. KH. Ahmad Dahlan, Pekunden", Kecamatan: "SEMARANG TENGAH" },
+            { No: 9, Nama: "RS St. ELISABETH", Kategori: "Rumah Sakit", Alamat: "Jl. Kawi Raya No.1, Tegalsari", Kecamatan: "CANDISARI" },
+            { No: 10, Nama: "RS COLUMBIA ASIA", Kategori: "Rumah Sakit", Alamat: "Jl. Siliwangi No.143, Kalibanteng Kulon", Kecamatan: "SEMARANG BARAT" },
+            { No: 11, Nama: "RS HERMINA PANDANARAN", Kategori: "Rumah Sakit", Alamat: "Jl. Pandanaran No.24, Pekunden", Kecamatan: "SEMARANG TENGAH" },
+            { No: 12, Nama: "RS HERMINA BANYUMANIK", Kategori: "Rumah Sakit", Alamat: "Jl. Jend. Pol. Anton Soedjarwo No.195A", Kecamatan: "BANYUMANIK" },
+            { No: 13, Nama: "RS ROEMANI MUHAMMADIYAH", Kategori: "Rumah Sakit", Alamat: "Jl. Wonodri Baru No.22", Kecamatan: "SEMARANG SELATAN" },
+            { No: 14, Nama: "RS PANTI WILASA Dr. CIPTO", Kategori: "Rumah Sakit", Alamat: "Jl. Dr. Cipto No.50, Bugangan", Kecamatan: "SEMARANG TIMUR" },
+            { No: 15, Nama: "RS PANTI WILASA CITARUM", Kategori: "Rumah Sakit", Alamat: "Jl. Citarum No.98, Mlatiharjo", Kecamatan: "SEMARANG TIMUR" },
+            { No: 16, Nama: "RS WILLIAM BOOTH", Kategori: "Rumah Sakit", Alamat: "Jl. Letnan Jend. S. Parman No.5", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 17, Nama: "RS NASIONAL DIPONEGORO (UNDIP)", Kategori: "Rumah Sakit", Alamat: "Jl. Prof. H. Soedarto S.H, Tembalang", Kecamatan: "TEMBALANG" },
+            { No: 18, Nama: "RS PERMATA MEDIKA", Kategori: "Rumah Sakit", Alamat: "Jl. Mr. Moch Ichsan No.93, Ngaliyan", Kecamatan: "NGALIYAN" },
+            { No: 19, Nama: "RS PRIMAYA (d/h AWAL BROS)", Kategori: "Rumah Sakit", Alamat: "Jl. Kedungmundu Raya No.24", Kecamatan: "TEMBALANG" },
+            { No: 20, Nama: "RS SILOAM SEMARANG", Kategori: "Rumah Sakit", Alamat: "Jl. Kompol Maksum No.296, Peterongan", Kecamatan: "SEMARANG SELATAN" },
+            { No: 21, Nama: "RS BANYUMANIK", Kategori: "Rumah Sakit", Alamat: "Jl. Bina Remaja No.61, Srondol Wetan", Kecamatan: "BANYUMANIK" },
+            { No: 22, Nama: "RS UNIMUS", Kategori: "Rumah Sakit", Alamat: "Jl. Kedungmundu Raya No.214", Kecamatan: "TEMBALANG" },
+            { No: 23, Nama: "RS KELUARGA SEHAT III", Kategori: "Rumah Sakit", Alamat: "Jl. Puri Anjasmoro No. G1/28", Kecamatan: "SEMARANG BARAT" },
+            { No: 24, Nama: "RS MATA JEC-CANDI", Kategori: "Rumah Sakit", Alamat: "Jl. Pamularsih Raya No.112, Gisikdrono", Kecamatan: "SEMARANG BARAT" },
+            { No: 25, Nama: "RSGM UNIMUS (GIGI & MULUT)", Kategori: "Rumah Sakit", Alamat: "Jl. Kedungmundu Raya No.22", Kecamatan: "TEMBALANG" },
+            { No: 26, Nama: "RSIGM SULTAN AGUNG (GIGI & MULUT)", Kategori: "Rumah Sakit", Alamat: "Jl. Raya Kaligawe KM 4", Kecamatan: "GENUK" },
+            { No: 27, Nama: "RSIA GUNUNG SAWO", Kategori: "Rumah Sakit", Alamat: "Jl. Gunung Sawo No.21, Petompon", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 28, Nama: "RSIA BUNDA", Kategori: "Rumah Sakit", Alamat: "Jl. Brigjen Katamso No.8, Karangturi", Kecamatan: "SEMARANG TIMUR" },
+            { No: 29, Nama: "RSIA ANUGERAH", Kategori: "Rumah Sakit", Alamat: "Jl. Kalisari Baru No.5-7, Barusari", Kecamatan: "SEMARANG SELATAN" },
+            { No: 30, Nama: "RSIA KUSUMA PRADJA", Kategori: "Rumah Sakit", Alamat: "Jl. Bugangan Raya No.5", Kecamatan: "SEMARANG TIMUR" },
+            { No: 31, Nama: "RSIA ANANDA PASAR ACE", Kategori: "Rumah Sakit", Alamat: "Jl. Bandungsari, Tambangan", Kecamatan: "MIJEN" },
+            { No: 32, Nama: "RSIA PLAMONGAN INDAH", Kategori: "Rumah Sakit", Alamat: "Jl. Kelapa Gading Raya No.52", Kecamatan: "PEDURUNGAN" },
+            { No: 33, Nama: "RSIA BAHAGIA", Kategori: "Rumah Sakit", Alamat: "Jl. Abdurrahman Saleh No.71", Kecamatan: "SEMARANG BARAT" },
+
+            // TAMAN
+            { No: 1, Nama: "TAMAN INDONESIA KAYA", Kategori: "Taman", Alamat: "Jl. Menteri Supeno No. 11A", Kecamatan: "SEMARANG SELATAN" },
+            { No: 2, Nama: "TAMAN SRIGUNTING", Kategori: "Taman", Alamat: "Jl. Letjen Suprapto No. 22 (Kota Lama)", Kecamatan: "SEMARANG UTARA" },
+            { No: 3, Nama: "TAMAN DIPONEGORO", Kategori: "Taman", Alamat: "Jl. Sultan Agung (Pertigaan Kawi)", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 4, Nama: "TAMAN TABANAS (GOMBEL)", Kategori: "Taman", Alamat: "Jl. Setiabudi No. 12 (Tanjakan Gombel)", Kecamatan: "BANYUMANIK" },
+            { No: 5, Nama: "TAMAN TIRTO AGUNG", Kategori: "Taman", Alamat: "Jl. Tirto Agung No. 77, Pedalangan", Kecamatan: "BANYUMANIK" },
+            { No: 6, Nama: "TAMAN MADUKORO", Kategori: "Taman", Alamat: "Jl. Jenderal Sudirman (Bunderan Kalibanteng)", Kecamatan: "SEMARANG BARAT" },
+            { No: 7, Nama: "TAMAN BANGETAYU", Kategori: "Taman", Alamat: "Jl. Wolter Monginsidi", Kecamatan: "GENUK" },
+            { No: 8, Nama: "TAMAN SAMPANGAN", Kategori: "Taman", Alamat: "Jl. Menoreh Raya", Kecamatan: "GAJAHMUNGKUR" },
+            { No: 9, Nama: "TAMAN PANDANARAN (PATUNG WARAK)", Kategori: "Taman", Alamat: "Jl. Pandanaran", Kecamatan: "SEMARANG SELATAN" },
+            { No: 10, Nama: "TAMAN KASMARAN", Kategori: "Taman", Alamat: "Jl. Dr. Sutomo (Kampung Pelangi)", Kecamatan: "SEMARANG SELATAN" },
+            { No: 11, Nama: "TAMAN WILIS", Kategori: "Taman", Alamat: "Jl. Wilis No. 3", Kecamatan: "CANDISARI" },
+            { No: 12, Nama: "TAMAN METESEH", Kategori: "Taman", Alamat: "Jl. Tunggu Raya, Meteseh", Kecamatan: "TEMBALANG" },
+            { No: 13, Nama: "TAMAN HALMAHERA", Kategori: "Taman", Alamat: "Jl. Halmahera Raya No. 38A", Kecamatan: "SEMARANG TIMUR" },
+            { No: 14, Nama: "TAMAN CITARUM", Kategori: "Taman", Alamat: "Jl. Citarum (Depan Stadion)", Kecamatan: "SEMARANG TIMUR" },
+            { No: 15, Nama: "TAMAN MALUKU", Kategori: "Taman", Alamat: "Jl. Taman Maluku", Kecamatan: "SEMARANG TIMUR" },
+            { No: 16, Nama: "TAMAN PROGO", Kategori: "Taman", Alamat: "Jl. Taman Progo, Mlatibaru", Kecamatan: "SEMARANG TIMUR" },
+            { No: 17, Nama: "TAMAN SOMPOK", Kategori: "Taman", Alamat: "Jl. Sompok (Depan Kantor Statistik)", Kecamatan: "SEMARANG SELATAN" },
+            { No: 18, Nama: "TAMAN BRUMBUNGAN", Kategori: "Taman", Alamat: "Jl. Taman Brumbungan", Kecamatan: "SEMARANG TENGAH" },
+            { No: 19, Nama: "TAMAN CITRA SATWA", Kategori: "Taman", Alamat: "Jl. Unta Raya, Pandean Lamper", Kecamatan: "GAYAMSARI" },
+            { No: 20, Nama: "TAMAN TUGU MUDA", Kategori: "Taman", Alamat: "Jl. Pandanaran/Pemuda", Kecamatan: "SEMARANG SELATAN" },
+            { No: 21, Nama: "TAMAN SIMPANG LIMA (LAP. PANCASILA)", Kategori: "Taman", Alamat: "Jl. Simpang Lima", Kecamatan: "SEMARANG SELATAN" },
+            { No: 22, Nama: "TAMAN MAEROKOCO (PRPP)", Kategori: "Taman", Alamat: "Jl. Puri Anjasmoro", Kecamatan: "SEMARANG BARAT" },
+            { No: 23, Nama: "TAMAN LELE", Kategori: "Taman", Alamat: "Jl. Walisongo KM 10", Kecamatan: "NGALIYAN" },
+            { No: 24, Nama: "TAMAN BUMI REJO", Kategori: "Taman", Alamat: "Jl. Pudakpayung", Kecamatan: "BANYUMANIK" },
+            { No: 25, Nama: "TAMAN KB (TAMAN MENTERI SUPENO)", Kategori: "Taman", Alamat: "Jl. Menteri Supeno", Kecamatan: "SEMARANG SELATAN" },
+            { No: 26, Nama: "TAMAN PIERE TENDEAN", Kategori: "Taman", Alamat: "Jl. Piere Tendean", Kecamatan: "SEMARANG TENGAH" },
+            { No: 27, Nama: "TAMAN REJOMULYO", Kategori: "Taman", Alamat: "Jl. Kartini (Bunderan Bubakan)", Kecamatan: "SEMARANG TIMUR" },
+            { No: 28, Nama: "TAMAN KALIWIRU", Kategori: "Taman", Alamat: "Jl. Sultan Agung (Pertigaan Kaliwiru)", Kecamatan: "CANDISARI" },
+            { No: 29, Nama: "TAMAN SIRANDA", Kategori: "Taman", Alamat: "Jl. Diponegoro (Tanjakan Siranda)", Kecamatan: "SEMARANG SELATAN" },
+            { No: 30, Nama: "TAMAN TEGALSARI", Kategori: "Taman", Alamat: "Jl. Sriwijaya", Kecamatan: "CANDISARI" }
+        ];
+
+        $(document).ready(function() {
+            var tbody = $('#fasum-data-body');
+            var noDataMsg = $('#no-data-msg');
+
+            // FUNGSI RENDER TABEL
+            function renderTable(category) {
+                tbody.empty(); // Kosongkan tabel
+                var count = 0;
+
+                fasumData.forEach(function(item) {
+                    // Filter: Jika kategori 'all' atau sama dengan item.Kategori
+                    if (category === 'all' || item.Kategori === category) {
+                        var row = `<tr>
+                            <td>${item.No}</td>
+                            <td>${item.Nama}</td>
+                            <td><span class="badge bg-primary">${item.Kategori}</span></td>
+                            <td>${item.Alamat}</td>
+                            <td>${item.Kecamatan}</td>
+                        </tr>`;
+                        tbody.append(row);
+                        count++;
+                    }
+                });
+
+                // Tampilkan pesan jika tidak ada data
+                if (count === 0) {
+                    noDataMsg.show();
+                    tbody.hide(); 
+                } else {
+                    noDataMsg.hide();
+                    tbody.show();
+                }
+            }
+
+            // EVENT LISTENER TOMBOL FILTER
+            $('.filter-btn').on('click', function() {
+                var filterValue = $(this).data('filter');
+                
+                // Ubah class active
+                $('.filter-btn').removeClass('active');
+                $(this).addClass('active');
+
+                // Render ulang tabel
+                renderTable(filterValue);
+            });
+
+            // LOAD PERTAMA KALI (Tampilkan semua)
+            renderTable('all'); 
+        });
+    </script>
+  </body>
+</html>
